@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Precios - Carniceria Marquitos J.R.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Script para generar PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" xintegrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eG2NHG
+PscsOYYTByzV
+IfD" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #3A2E28; /* Fondo marrón oscuro rústico */
+  display: flex;
+  flex-direction: column; /* Para apilar el botón y la lista */
+  justify-content: flex-start;
+  align-items: center; /* Centra los elementos */
+  margin: 0;
+  min-height: 100vh;
+  padding: 50px 20px; /* Espacio para ver el "papel" */
+  font-family: 'Lato', sans-serif;
+  color: #3A2E28; /* Color de texto principal */
+}
+
+/* Estilo del botón de descarga */
+.download-btn {
+  background-color: #C62828; /* Rojo carne */
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 30px; /* Espacio entre el botón y la lista */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.download-btn:hover {
+  background-color: #a92222; /* Rojo más oscuro al pasar el mouse */
+}
+
+.download-btn .icon {
+  font-size: 20px;
+}
+
+
+.price-list-container {
+  background-color: #FAF7F2; /* Color crema/papel de carnicero */
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 1200px; /* Ancho máximo del menú */
+  padding: 50px 60px;
+  border: 12px solid #2C1E1A; /* Borde de madera oscura */
+  position: relative;
+}
+
+/* Encabezado */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 3px double #3A2E28; /* Doble línea divisoria */
+  padding-bottom: 30px;
+}
+
+.header h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  color: #3A2E28;
+  margin: 0 0 10px 0;
+  line-height: 1.1;
+}
+
+.header h2 {
+  font-family: 'Lato', sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #C62828; /* Rojo carne */
+  margin: 0;
+}
+
+/* Sección de Precios (Grid) */
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Grid responsivo */
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.price-column {
+  background-color: #FFFFFF; /* Fondo blanco para las cajas */
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  padding: 30px;
+  transition: box-shadow 0.3s ease;
+}
+
+.price-column:hover {
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.column-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.column-header .icon {
+  font-size: 48px;
+  color: #C62828;
+  margin-bottom: 15px;
+}
+
+.column-header h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: #3A2E28;
+  margin: 0;
+}
+
+/* Lista de precios */
+.price-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.price-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed #D7CCC8; /* Línea punteada marrón claro */
+  padding: 12px 0;
+  font-size: 17px;
+}
+
+.price-list li span:first-child {
+  color: #3A2E28;
+  font-weight: 700;
+  padding-right: 15px; /* Espacio para que no choque con el precio */
+}
+
+.price-list li span:last-child {
+  color: #C62828;
+  font-weight: 700;
+  font-size: 18px;
+  white-space: nowrap; /* Evita que el precio se parta */
+}
+
+/* Pie de página (Contacto) */
+.footer-divider {
+  border: 0;
+  height: 2px;
+  background-color: #D7CCC8;
+  margin: 40px auto;
+}
+
+.contact-footer {
+  text-align: center;
+}
+
+.contact-footer h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #3A2E28;
+  margin-bottom: 30px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  justify-content: center;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  text-align: left;
+}
+
+.contact-item .icon {
+  font-size: 24px;
+  color: #C62828;
+  width: 30px;
+  text-align: center;
+  padding-top: 3px;
+}
+
+.contact-item div {
+  flex: 1;
+}
+
+.contact-item strong {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  color: #3A2E28;
+}
+
+.contact-item p {
+  font-size: 16px;
+  color: #5D4037;
+  margin: 2px 0 0 0;
+  word-break: break-word; /* Para emails y URLs largas */
+}
+
+/* Media Query para móviles */
+@media (max-width: 768px) {
+  body {
+    padding: 20px 15px; /* Ajuste de padding */
+  }
+  .download-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 15px;
+  }
+  .price-list-container {
+    padding: 25px;
+    border-width: 6px;
+  }
+  .header h1 {
+    font-size: 42px;
+  }
+  .header h2 {
+    font-size: 24px;
+  }
+  .price-grid {
+    grid-template-columns: 1fr; /* Una sola columna en móviles */
+    gap: 25px;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr; /* Una sola columna en móviles */
+    gap: 25px;
+  }
+  .contact-item {
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .contact-item .icon {
+    padding-top: 0;
+  }
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Botón de Descarga -->
+    <button id="download-btn" class="download-btn">
+        <i class="fa-solid fa-file-pdf icon"></i>
+        Descargar como PDF
+    </button>
+
+    <!-- Contenedor de la Lista de Precios (para imprimir) -->
+    <div class="price-list-container" id="contentToPrint">
+        
+        <!-- Encabezado -->
+        <header class="header">
+            <h1>CARNICERIA Marquitos J.R.</h1>
+            <h2>Lista de Precios</h2>
+        </header>
+
+        <!-- Grid de Precios -->
+        <main class="price-grid">
+
+            <!-- Columna 1: Vacuno -->
+            <section class="price-column">
+                <div class="column-header">
+                    <i class="fa-solid fa-cow icon"></i>
+                    <h3>Carne de Vacuno</h3>
+                </div>
+                <ul class="price-list">
+                    <li><span>Lomo liso</span><span>$ 15.980</span></li>
+                    <li><span>Filete</span><span>$ 16.980</span></li>
+                    <li><span>Asiento</span><span>$ 13.980</span></li>
+                    <li><span>Lomo Vetado</span><span>$ 15.980</span></li>
+                    <li><span>Punta de Ganso</span><span>$ 12.980</span></li>
+                    <li><span>Pollo ganso</span><span>$ 12.980</span></li>
+                    <li><span>Punta Paleta</span><span>$ 12.980</span></li>
+                    <li><span>Tapapecho</span><span>$ 11.980</span></li>
+                    <li><span>Asado carnicero</span><span>$ 12.980</span></li>
+                    <li><span>Tapabarriga</span><span>$ 13.980</span></li>
+                    <li><span>Cazuela</span><span>$ 8.680</span></li>
+                    <li><span>Molida</span><span>$ 9.200</span></li>
+                    <li><span>Puchero</span><span>$ 3.480</span></li>
+                </ul>
+            </section>
+
+            <!-- Columna 2: Cerdo -->
+            <section class="price-column">
+                <div class="column-header">
+                    <i class="fa-solid fa-bacon icon"></i>
+                    <h3>Carne de Cerdo</h3>
+                </div>
+                <ul class="price-list">
+                    <li><span>Costillar</span><span>$ 7.980</span></li>
+                    <li><span>Chuletas parrilleras y centro</span><span>$ 5.980</span></li>
+                    <li><span>Pulpa</span><span>$ 5.980</span></li>
+                    <li><span>Longanizas</span><span>$ 6.980</span></li>
+                    <li><span>Cazuela de cerdo</span><span>$ 4.680</span></li>
+                </ul>
+            </section>
+
+            <!-- Columna 3: Pollo -->
+            <section class="price-column">
+                <div class="column-header">
+                    <i class="fa-solid fa-drumstick-bite icon"></i>
+                    <h3>Carne de Pollo</h3>
+                </div>
+                <ul class="price-list">
+                    <li><span>Pollo entero</span><span>$ 4.180</span></li>
+                    <li><span>Truto</span><span>$ 4.380</span></li>
+                    <li><span>Alitas</span><span>$ 5.980</span></li>
+                    <li><span>Tutro de ala</span><span>$ 5.980</span></li>
+                    <li><span>Filete de pollo</span><span>$ 7.980</span></li>
+                    <li><span>Pechuga con hueso</span><span>$ 5.980</span></li>
+                </ul>
+            </section>
+
+        </main>
+
+        <!-- Pie de página (Contacto) -->
+        <hr class="footer-divider">
+        <footer class="contact-footer">
+            <h3>Contacto y Ubicación</h3>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fa-brands fa-instagram icon"></i>
+                    <div>
+                        <strong>Instagram</strong>
+                        <p>carnes.marquitos.jr</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone icon"></i>
+                    <div>
+                        <strong>Teléfono</strong>
+                        <p>225634120</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope icon"></i>
+                    <div>
+                        <strong>Email</strong>
+                        <p>cmarquitosjr@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-map-marker-alt icon"></i>
+                    <div>
+                        <strong>Dirección</strong>
+                        <p>Galo González 4496, 8480357<br>Pedro Aguirre Cerda, RM</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Script para manejar el clic del botón -->
+    <script>
+        document.getElementById("download-btn").addEventListener("click", function() {
+            // Elemento que se convertirá a PDF
+            const element = document.getElementById("contentToPrint");
+            
+            // Opciones de configuración para html2pdf
+            const opt = {
+              margin:       [0.5, 0.5, 0.5, 0.5], // márgenes [arriba, izquierda, abajo, derecha] en pulgadas
+              filename:     'lista-precios-carniceria-marquitos-jr.pdf',
+              image:        { type: 'jpeg', quality: 0.98 },
+              html2canvas:  { scale: 2, useCORS: true }, // Escala para mejor resolución
+              jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            // Ocultar el botón temporalmente para que no salga en el PDF
+            const downloadBtn = document.getElementById("download-btn");
+            downloadBtn.style.display = 'none';
+
+            // Crear y guardar el PDF
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Volver a mostrar el botón después de que se genera el PDF
+                downloadBtn.style.display = 'flex';
+            });
+        });
+    </script>
+
+</body>
+</html>
